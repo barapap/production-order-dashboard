@@ -111,6 +111,7 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .num {
@@ -177,8 +178,9 @@ th {
   color: var(--muted);
 }
 
-/* Phones: each row becomes a card, each cell shows its column name. */
-@media (max-width: 720px) {
+/* Phones and narrow tablets: each row becomes a card, each cell shows its column name.
+   1000px because the table needs about 900px, plus the page and card padding. */
+@media (max-width: 1000px) {
   thead {
     display: none;
   }
@@ -200,8 +202,9 @@ th {
 
   td {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
     border-bottom: none;
     padding: 0.4rem 0.9rem;
     text-align: right;
@@ -213,6 +216,7 @@ th {
     font-weight: 600;
     color: var(--muted);
     text-align: left;
+    margin-right: auto; /* label on the left, values grouped on the right */
   }
 
   .empty::before {

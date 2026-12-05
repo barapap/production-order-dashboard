@@ -75,17 +75,10 @@ function onFilterChange(event: Event) {
   margin: 0;
 }
 
+/* Form on top, table below: the table needs the full width (about 900px). */
 .layout {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: minmax(260px, 320px) 1fr;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
 }
 
 .toolbar {

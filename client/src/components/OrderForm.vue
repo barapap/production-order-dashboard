@@ -158,4 +158,27 @@ input[aria-invalid='true'] {
   font-size: 0.85rem;
   margin: 0;
 }
+
+/* Tablet and up: the form sits above the table, so put the fields in one row. */
+@media (min-width: 721px) {
+  .order-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(9.5rem, 1fr) auto;
+    align-items: start;
+  }
+
+  .order-form > h2,
+  .order-form > [role='alert'] {
+    grid-column: 1 / -1;
+  }
+
+  .order-form input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .order-form > button {
+    margin-top: 1.7rem; /* line up with the inputs, below their labels */
+    white-space: nowrap;
+  }
+}
 </style>
