@@ -129,7 +129,7 @@ The repository is organized as a simple monorepo (`client/` and `server/`) with 
 * **UTC Calendar Dates:** Due dates are treated as calendar dates (`YYYY-MM-DD`) normalized to midnight UTC so timezone differences never shift a due date by a day; new orders cannot be backdated into the past.
 * **Display Formatting:** Orders use auto-incrementing database IDs formatted on the frontend as `PO-00001`.
 * **Workflow Scope:** Status transitions follow `Pending ⇄ In Progress → Completed`. A `Cancelled` state was intentionally omitted for this scope and would be added alongside an audit trail.
-* **Authentication:** Omitted per the assessment brief (single operator view); role-based access control (Manager vs. Operator) would be the first addition for multi-user deployment.
+* **Authentication:** Left out to focus on the core features; role-based access control (Manager vs. Operator) would be the first addition for multi-user deployment.
 * **Seeding:** 30 deterministic demo orders (tea & teaware supply items across overdue, upcoming, and high-volume edge cases) are automatically inserted on startup only when the database is empty.
 * **Denormalized Product Name:** `product_name` is stored directly as string on each order rather than a separate `products` master table to fit the free-text form scope; in a full ERP system, this would become a normalized product catalog with a name snapshot on historical orders.
 
